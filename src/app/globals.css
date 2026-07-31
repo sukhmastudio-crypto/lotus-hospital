@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-body antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-brick/20 text-brick-dark;
+  }
+
+  /* Visible keyboard focus everywhere */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #8b4a45;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/60 backdrop-blur-glass border border-white/40 shadow-glass;
+  }
+
+  .glass-dark {
+    @apply bg-white/10 backdrop-blur-glass border border-white/20;
+  }
+
+  .section-padding {
+    @apply px-6 sm:px-10 lg:px-16 py-24 lg:py-32;
+  }
+
+  .eyebrow {
+    @apply text-xs tracking-[0.25em] uppercase text-brick font-semibold;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brick px-8 py-4 text-sm font-medium tracking-wide text-white transition-all duration-300 hover:bg-brick-dark hover:shadow-glass-lg active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-brick/30 bg-white/70 px-8 py-4 text-sm font-medium tracking-wide text-brick-dark backdrop-blur-glass transition-all duration-300 hover:border-brick hover:bg-white active:scale-[0.98];
+  }
+
+  .gold-underline {
+    position: relative;
+  }
+
+  .gold-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.35em;
+    height: 2px;
+    width: 3rem;
+    background: #c8a97e;
+  }
+
+  /* Shimmer skeleton */
+  .skeleton {
+    @apply relative overflow-hidden bg-brick/5;
+    background-image: linear-gradient(
+      90deg,
+      rgba(139, 74, 69, 0.06) 25%,
+      rgba(200, 169, 126, 0.12) 37%,
+      rgba(139, 74, 69, 0.06) 63%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2.5s infinite linear;
+  }
+}

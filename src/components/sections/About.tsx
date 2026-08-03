@@ -43,10 +43,10 @@ export default function About() {
             alt="Lotus Hospital clinical team reviewing patient care"
             width={640}
             height={760}
-            className="h-full w-full rounded-xl2 object-cover"
-            wrapperClassName="rounded-xl2 shadow-glass-lg aspect-[4/5]"
+            className="h-full w-full rounded-xl2 object-cover transition-transform duration-700 hover:scale-105"
+            wrapperClassName="rounded-xl2 overflow-hidden shadow-[0_30px_80px_rgba(28,18,15,0.22)] aspect-[4/5]"
           />
-          <div className="glass absolute -bottom-6 -right-6 hidden rounded-2xl px-6 py-5 sm:block">
+          <div className="glass absolute -bottom-8 -right-8 hidden rounded-3xl border border-gold/20 px-8 py-6 shadow-[0_20px_60px_rgba(0,0,0,0.20)] sm:block">
             <p className="font-display text-3xl font-semibold text-brick-dark">
               {new Date().getFullYear() - siteConfig.established}+
             </p>
@@ -71,17 +71,20 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="flex gap-4"
+                className="group flex gap-5 rounded-3xl border border-transparent bg-white/50 p-5 transition-all duration-300 hover:border-gold/20 hover:bg-white hover:shadow-xl"
               >
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-brick/8 text-brick">
+                <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brick via-[#9b5752] to-brick-dark text-white shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
                   <value.icon size={20} strokeWidth={1.75} />
                 </div>
-                <div>
-                  <h3 className="text-xl font-medium text-brick-dark">{value.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-ink/60">
-                    {value.description}
-                  </p>
-                </div>
+               <div>
+  <h3 className="text-2xl font-semibold tracking-tight text-brick-dark">
+    {value.title}
+  </h3>
+
+  <p className="mt-2 text-[15px] leading-7 text-ink/70">
+    {value.description}
+  </p>
+</div>
               </motion.div>
             ))}
           </div>

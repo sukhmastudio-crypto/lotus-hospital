@@ -16,8 +16,8 @@ export default function NotFound() {
         This page took a wrong turn
       </h1>
       <p className="mb-10 max-w-md text-base text-ink/60">
-        The page you're looking for doesn't exist or may have moved. Let's get
-        you back to trusted care.
+        The page you&apos;re looking for doesn&apos;t exist or may have moved. Let&apos;s get
+you back to trusted care.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-4">
         <Link href="/" className="btn-primary">

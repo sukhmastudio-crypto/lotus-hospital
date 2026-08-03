@@ -28,7 +28,18 @@ export default function Gallery() {
   }, []);
 
   return (
-    <section className="section-padding mx-auto max-w-content">
+    <section className="relative overflow-hidden section-padding bg-gradient-to-b from-white via-[#faf8f6] to-[#f7f2ee]">
+      <div
+  aria-hidden
+  className="absolute left-[-180px] top-10 h-[420px] w-[420px] rounded-full bg-gold/10 blur-[150px]"
+></div>
+
+<div
+  aria-hidden
+  className="absolute right-[-180px] bottom-0 h-[380px] w-[380px] rounded-full bg-brick/10 blur-[130px]"
+></div>
+
+<div className="relative z-10 mx-auto max-w-content"></div>
       <SectionHeading
         eyebrow="Inside Lotus Hospital"
         title="A closer look at our facility"
@@ -45,7 +56,7 @@ export default function Gallery() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, delay: (i % 6) * 0.06 }}
-            className={`group relative overflow-hidden rounded-2xl ${spans[i % spans.length]}`}
+            className={`group relative overflow-hidden rounded-[28px] border border-white/40 shadow-glass transition-all duration-500 hover:-translate-y-2 hover:shadow-glass-lg ${spans[i % spans.length]}`}
             aria-label={`Open image: ${image.alt}`}
           >
             <OptimizedImage
@@ -67,7 +78,7 @@ export default function Gallery() {
             />
             <div
               aria-hidden
-              className="absolute inset-0 bg-gradient-to-t from-brick-dark/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              className="absolute inset-0 bg-gradient-to-t from-[#1d110f]/80 via-[#4b2623]/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
           </motion.button>
         ))}
@@ -107,8 +118,8 @@ export default function Gallery() {
                 alt={galleryImages[activeIndex].alt}
                 fill
                 sizes="90vw"
-                className="rounded-2xl object-cover"
-                wrapperClassName="absolute inset-0 rounded-2xl"
+                className="rounded-[28px] object-cover"
+                wrapperClassName="absolute inset-0 rounded-[28px] overflow-hidden"
               />
               <button
                 type="button"

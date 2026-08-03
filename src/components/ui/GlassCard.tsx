@@ -23,12 +23,12 @@ export default function GlassCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -8 }}
+      whileHover={{ y: -8, scale: 1.015 }}
       className={cn(
-        "group relative rounded-2xl border border-white/50 bg-white/60 p-8 shadow-glass backdrop-blur-glass transition-shadow duration-500",
-        glow && "hover:shadow-glass-lg",
-        className
-      )}
+  "group relative overflow-hidden rounded-[30px] border border-white/25 bg-white/75 p-8 shadow-2xl backdrop-blur-glass transition-all duration-500 hover:-translate-y-3 hover:border-gold/40 hover:shadow-[0_20px_60px_rgba(35,20,18,0.18)]",
+  glow && "",
+  className
+)}
     >
       {glow && (
         <div
@@ -36,11 +36,11 @@ export default function GlassCard({
           className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           style={{
             background:
-              "radial-gradient(400px circle at 50% 0%, rgba(200,169,126,0.15), transparent 70%)"
+              "radial-gradient(400px circle at 50% 0%, rgba(212,175,55,0.12), transparent 70%)"
           }}
         />
       )}
-      <div className="relative">{children}</div>
+      <div className="relative z-10">{children}</div>
     </motion.div>
   );
 }

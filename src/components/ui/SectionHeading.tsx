@@ -25,24 +25,29 @@ export default function SectionHeading({
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "max-w-2xl",
-        align === "center" && "mx-auto text-center"
-      )}
+  "max-w-3xl",
+  align === "center" && "mx-auto text-center"
+)}
     >
-      <p className={cn("eyebrow", light && "text-gold")}>{eyebrow}</p>
+      <p
+  className={cn(
+    "eyebrow font-semibold tracking-[0.35em]",
+    light ? "text-gold" : "text-brick"
+  )}
+>{eyebrow}</p>
       <h2
         className={cn(
-          "gold-underline mt-4 inline-block text-4xl font-medium leading-[1.15] sm:text-5xl",
-          light ? "text-white" : "text-brick-dark",
-          align === "center" && "after:left-1/2 after:-translate-x-1/2"
-        )}
+  "gold-underline mt-5 inline-block text-4xl font-semibold tracking-tight leading-[1.08] sm:text-5xl lg:text-6xl",
+  light ? "text-white" : "text-brick-dark",
+  align === "center" && "after:left-1/2 after:-translate-x-1/2"
+)}
       >
         {title}
       </h2>
       {description && (
         <p
           className={cn(
-            "mt-6 text-base leading-relaxed",
+            "mt-8 max-w-2xl text-lg leading-8",
             light ? "text-white/70" : "text-ink/60"
           )}
         >

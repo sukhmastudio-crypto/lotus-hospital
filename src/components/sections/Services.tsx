@@ -72,9 +72,25 @@ export default function Services() {
   );
 
   return (
-    <section id="services" className="section-padding mx-auto max-w-content">
-      <SectionHeading
-        eyebrow="What We Treat"
+    <section
+  id="services"
+  className="section-padding relative overflow-hidden bg-gradient-to-b from-[#faf8f6] via-white to-[#f7f2ee]"
+>
+
+  <div
+    aria-hidden
+    className="absolute -left-44 top-20 h-[420px] w-[420px] rounded-full bg-gold/10 blur-[140px]"
+  ></div>
+
+  <div
+    aria-hidden
+    className="absolute -right-32 bottom-0 h-[340px] w-[340px] rounded-full bg-brick/10 blur-[120px]"
+  ></div>
+
+  <div className="relative z-10 mx-auto max-w-content">
+
+    <SectionHeading
+      eyebrow="What We Treat"
         title="A full spectrum of specialised care"
         description="From women's health to orthopedics, diagnostics and emergency response — every service is delivered by the same unhurried, precise standard of care."
       />
@@ -113,14 +129,16 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: (i % 6) * 0.05 }}
-              className="group relative overflow-hidden rounded-2xl border border-brick/10 bg-white p-7 transition-all duration-400 hover:-translate-y-1 hover:border-brick/20 hover:shadow-glass-lg"
+              className="group relative overflow-hidden rounded-[28px] border border-white/40 bg-white/70 p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-3 hover:border-gold/50 hover:shadow-glass-lg"
             >
               <div
                 aria-hidden
-                className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-gradient-to-br from-brick/8 to-gold/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-gradient-to-br from-gold/20 via-brick/10 to-transparent opacity-0 blur-xl transition-all duration-500 group-hover:opacity-100"
               />
-              <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brick to-brick-dark text-white">
-                <Icon size={20} strokeWidth={1.75} />
+              <div
+  className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brick via-[#9b5752] to-brick-dark text-white shadow-gold transition-all duration-500 group-hover:scale-110 group-hover:rotate-3"
+>
+                <Icon size={28} strokeWidth={1.8} />
               </div>
               <h3 className="relative mt-5 text-lg font-medium text-brick-dark">
                 {service.title}
@@ -131,7 +149,9 @@ export default function Services() {
             </motion.div>
           );
         })}
-      </div>
-    </section>
-  );
+     </div>
+
+    </div>
+  </section>
+);
 }

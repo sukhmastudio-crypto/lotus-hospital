@@ -39,14 +39,14 @@ export default function AppointmentForm() {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-brick/15 bg-white px-4 py-3.5 text-sm text-ink placeholder:text-ink/35 transition-colors focus:border-brick";
+  "w-full rounded-2xl border border-brick/10 bg-white/80 px-5 py-4 text-sm text-ink placeholder:text-ink/35 shadow-sm transition-all duration-300 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none";
 
   if (status === "success") {
     return (
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="flex flex-col items-center justify-center rounded-2xl bg-white p-12 text-center shadow-glass"
+        className="flex flex-col items-center justify-center rounded-[32px] border border-white/20 bg-white/80 p-12 text-center shadow-[0_25px_70px_rgba(28,18,15,0.15)] backdrop-blur-xl"
       >
         <CheckCircle2 size={48} className="text-brick" strokeWidth={1.5} />
         <h3 className="mt-6 text-2xl font-medium text-brick-dark">
@@ -71,11 +71,11 @@ export default function AppointmentForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-2xl bg-white p-6 shadow-glass sm:p-8"
+      className="rounded-[32px] border border-white/20 bg-white/70 p-8 shadow-[0_25px_70px_rgba(28,18,15,0.15)] backdrop-blur-xl sm:p-10"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-brick-dark">
+          <label htmlFor="fullName" className="mb-2 block text-sm font-semibold tracking-wide text-brick-dark">
             Full name
           </label>
           <input
@@ -192,7 +192,7 @@ export default function AppointmentForm() {
           <textarea
             id="message"
             rows={4}
-            className={cn(inputClass, "resize-none")}
+            className={cn(inputClass, "resize-none min-h-[140px]")}
             placeholder="Tell us briefly what you'd like to discuss"
             {...register("message")}
           />
@@ -202,7 +202,7 @@ export default function AppointmentForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="btn-primary mt-6 w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+        className="btn-primary mt-8 w-full rounded-full px-8 py-4 text-base shadow-lg transition-all duration-300 hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
         <AnimatePresence mode="wait" initial={false}>
           {isSubmitting ? (

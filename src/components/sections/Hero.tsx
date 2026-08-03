@@ -19,65 +19,84 @@ const item = {
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-brick-dark">
+    <section className="relative flex min-h-[80vh] items-center overflow-hidden bg-brick-dark">
       <Image
-        src="https://images.unsplash.com/photo-1587351021355-a479a299d2f9?q=80&w=2400&auto=format&fit=crop"
+        src="/images/hero-premium.jpeg"
         alt="Modern hospital corridor bathed in soft natural light"
         fill
         priority
         sizes="100vw"
-        className="object-cover object-center opacity-70"
+        className="object-cover object-center brightness-[0.88] contrast-100 saturate-105 scale-100 transition-transform duration-[12000ms] hover:scale-105"
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-brick-dark via-brick-dark/70 to-brick-dark/40"
+        className="absolute inset-0 bg-gradient-to-t from-[#1b0f0d]/88 via-[#4b2623]/62 to-[#8B4A45]/22"
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-brick-dark/60 via-transparent to-transparent"
+       className="absolute inset-0 bg-gradient-to-r from-[#1b0f0d]/92 via-[#2b1715]/45 to-transparent"
       />
 
       <motion.div
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 mx-auto flex w-full max-w-content flex-col px-6 pt-32 sm:px-10 lg:px-16"
+        className="relative z-10 mx-auto flex w-full max-w-content flex-col justify-center px-6 py-20 sm:px-10 lg:px-16 lg:py-24"
       >
-        <motion.p variants={item} className="eyebrow text-gold">
-          Est. {siteConfig.established} &middot; Panipat, Haryana
-        </motion.p>
+        
 
         <motion.h1
           variants={item}
-          className="mt-6 max-w-3xl text-5xl font-medium leading-[1.1] text-white sm:text-6xl lg:text-7xl"
+          className="mt-8 max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-white drop-shadow-2xl sm:text-5xl lg:text-6xl"
+style={{ textShadow: "0 10px 40px rgba(0,0,0,0.60)" }}
         >
           {siteConfig.tagline}
         </motion.h1>
 
-        <motion.p variants={item} className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+        <motion.p
+  variants={item}
+  className="mt-4 w-fit max-w-2xl rounded-2xl border border-white/25 bg-white/5 px-5 py-3 text-lg leading-relaxed text-white/95 shadow-xl backdrop-blur-md transition-all duration-300 hover:bg-white/10"
+>
           {siteConfig.subtagline}
         </motion.p>
 
-        <motion.div variants={item} className="mt-10 flex flex-wrap items-center gap-4">
-          <a href="#contact" className="btn-primary group">
-            Book Appointment
-            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-          </a>
-          <a href="#services" className="btn-secondary bg-white/5 text-white border-white/25 hover:bg-white/15 hover:text-white">
-            Explore Services
-          </a>
-        </motion.div>
+        <motion.div
+  variants={item}
+  className="mt-10 flex flex-wrap items-center gap-4"
+>
+  <a href="#contact" className="btn-primary group">
+    Book Appointment
+    <ArrowRight
+      size={16}
+      className="transition-transform group-hover:translate-x-1"
+    />
+  </a>
+
+  <a
+    href="#services"
+   className="group inline-flex items-center justify-center rounded-full border-2 border-white/55 bg-white/5 px-7 py-3 text-sm font-medium tracking-wide text-white backdrop-blur-md transition-all duration-300 hover:border-gold hover:bg-white/12 hover:shadow-[0_0_25px_rgba(212,175,55,0.18)]"
+  >
+    Explore Services
+    <ArrowRight
+  size={16}
+  className="ml-2 transition-transform duration-300 group-hover:translate-x-1"
+/>
+  </a>
+</motion.div>
 
         <motion.div
-          variants={item}
-          className="glass mt-16 grid grid-cols-2 gap-6 rounded-2xl p-6 sm:grid-cols-4 sm:p-8"
-        >
+  variants={item}
+  className="glass mt-8 inline-grid w-fit grid-cols-2 gap-3 rounded-[28px] border border-white/15 bg-black/35 p-4 backdrop-blur-3xl sm:grid-cols-4 lg:p-5"
+>
           {heroStats.map((stat) => (
-            <div key={stat.id} className="text-center sm:text-left">
-              <p className="font-display text-3xl font-semibold text-brick-dark sm:text-4xl">
+            <div
+  key={stat.id}
+  className="rounded-2xl border border-white/8 bg-white/4 p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white/8"
+>
+              <p className="font-display text-4xl font-bold text-gold">
                 {stat.value}
               </p>
-              <p className="mt-1 text-xs uppercase tracking-[0.2em] text-ink/50">
+              <p className="mt-6 text-xs uppercase tracking-[0.25em] text-white/70">
                 {stat.label}
               </p>
             </div>

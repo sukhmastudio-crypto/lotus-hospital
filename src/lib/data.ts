@@ -13,9 +13,14 @@ export const siteConfig = {
   subtagline:
     "Providing trusted, advanced and patient-focused healthcare in Panipat since 2017.",
   established: 2017,
-  rating: 4.7,
-  reviewCount: 248,
-  beds: 50,
+award: "Trusted Healthcare Since 2017",
+experience: "50 Bed Multi-Speciality Hospital",
+cityline: "Panipat, Haryana",
+
+rating: 4.7,
+reviewCount: 248,
+beds: 50,
+  
   address: {
     line1: "Plot No. 43P, Near Babail Naka",
     line2: "Sector 24 Bypass",
@@ -42,10 +47,26 @@ export const navLinks = [
 ];
 
 export const heroStats = [
-  { id: "beds", label: "Beds", value: "50" },
-  { id: "established", label: "Established", value: "2017" },
-  { id: "rating", label: "Reviews", value: "4.7★" },
-  { id: "emergency", label: "Emergency", value: "24×7" }
+  {
+    id: "rating",
+    label: "Google Rating",
+    value: "4.7★"
+  },
+  {
+    id: "beds",
+    label: "Hospital Beds",
+    value: "50+"
+  },
+  {
+    id: "experience",
+    label: "Since",
+    value: "2017"
+  },
+  {
+    id: "emergency",
+    label: "Emergency",
+    value: "24×7"
+  }
 ];
 
 export const statistics: StatItem[] = [

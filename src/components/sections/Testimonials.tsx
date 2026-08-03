@@ -41,8 +41,8 @@ export default function Testimonials() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div className="glass min-h-[280px] rounded-3xl p-8 sm:p-12">
-            <Quote className="text-gold" size={36} strokeWidth={1.5} />
+          <div className="glass min-h-[320px] rounded-[32px] border border-white/40 bg-white/70 p-10 shadow-glass-lg backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl sm:p-14">
+            <Quote className="text-gold/90" size={46} strokeWidth={1.2} />
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -52,15 +52,15 @@ export default function Testimonials() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.4 }}
               >
-                <p className="mt-6 text-xl leading-relaxed text-brick-dark sm:text-2xl">
+                <p className="mt-8 text-[22px] font-light leading-relaxed text-brick-dark sm:text-[30px]">
                   &ldquo;{current.quote}&rdquo;
                 </p>
 
                 <div className="mt-8 flex items-center justify-between">
                   <div>
-                    <p className="font-medium text-brick-dark">{current.name}</p>
+                    <p className="text-lg font-semibold text-brick-dark">s{current.name}</p>
                     {current.role && (
-                      <p className="text-sm text-ink/50">{current.role}</p>
+                      <p className="mt-1 text-sm tracking-wide text-ink/60">{current.role}</p>
                     )}
                   </div>
                   <div className="flex gap-0.5" aria-label={`${current.rating} out of 5 stars`}>

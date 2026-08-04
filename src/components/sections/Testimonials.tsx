@@ -58,7 +58,7 @@ export default function Testimonials() {
 
                 <div className="mt-8 flex items-center justify-between">
                   <div>
-                    <p className="text-lg font-semibold text-brick-dark">s{current.name}</p>
+                    <p className="text-lg font-semibold text-brick-dark">{current.name}</p>
                     {current.role && (
                       <p className="mt-1 text-sm tracking-wide text-ink/60">{current.role}</p>
                     )}

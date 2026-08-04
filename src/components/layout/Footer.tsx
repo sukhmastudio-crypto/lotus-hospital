@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Flower2, Facebook, Instagram, Youtube } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Flower2 } from "lucide-react";
 import { navLinks, siteConfig, services } from "@/lib/data";
 
 export default function Footer() {
@@ -31,17 +31,35 @@ export default function Footer() {
             {siteConfig.subtagline}
           </p>
           <div className="mt-6 flex items-center gap-3">
-            {[Facebook, Instagram, Youtube].map((Icon, i) => (
-              <a
-                key={i}
-                href="#"
-                aria-label="Social media link"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:bg-gold/10 hover:text-gold"
-              >
-                <Icon size={16} />
-              </a>
-            ))}
-          </div>
+  {[
+    {
+      Icon: Facebook,
+      href: "https://www.facebook.com/lotusharyana?mibextid=ZbWKwL",
+      label: "Facebook",
+    },
+    {
+      Icon: Instagram,
+      href: "https://www.instagram.com/lotushospitalofficial?igsh=MXJzNmExM3FrcW5lbg==",
+      label: "Instagram",
+    },
+    {
+      Icon: Linkedin,
+      href: "https://www.linkedin.com/in/payal-gahlyan-978296366?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+      label: "LinkedIn",
+    },
+  ].map(({ Icon, href, label }, i) => (
+    <a
+      key={i}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:bg-gold/10 hover:text-gold"
+    >
+      <Icon size={16} />
+    </a>
+  ))}
+</div>
         </div>
 
         <div>

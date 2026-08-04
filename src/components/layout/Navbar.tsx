@@ -28,102 +28,124 @@ export default function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-700",
-        scrolled ? "px-3 pt-3 sm:px-6 sm:pt-4" : "px-0 pt-0"
+        "fixed inset-x-0 top-0 z-50 w-full transition-colors duration-500 ease-out",
+        scrolled
+          ? "bg-white/95 shadow-sm backdrop-blur-md"
+          : "bg-transparent"
       )}
     >
-      <div
-        className={cn(
-          "mx-auto flex max-w-content items-center justify-between transition-all duration-500",
-          scrolled
-  ? "glass rounded-full border border-white/20 bg-[#2b1715]/35 px-7 py-3 shadow-2xl backdrop-blur-3xl"
-  : "bg-transparent px-6 py-6 sm:px-10"
-        )}
-      >
-        <Link
-  href="/"
-  className="group flex items-center gap-4"
->
-  <div
-    className={cn(
-      "flex h-14 w-14 items-center justify-center rounded-full transition-all duration-500",
-      scrolled
-        ? "bg-gradient-to-br from-brick to-brick-dark text-white shadow-glass-lg"
-        : "border border-white/30 bg-white/10 text-white backdrop-blur-md"
-    )}
-  >
-    <Flower2
-      size={24}
-      strokeWidth={1.8}
-      className="transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110"
-    />
-  </div>
-
-  <div className="leading-tight">
-    <h2
-      className={cn(
-        "font-display text-xl font-semibold tracking-[0.12em] transition-colors duration-300",
-        scrolled ? "text-brick-dark" : "text-white"
-      )}
-    >
-      LOTUS
-    </h2>
-
-    <p
-      className={cn(
-        "text-[11px] uppercase tracking-[0.35em]",
-        scrolled ? "text-gold" : "text-white/70"
-      )}
-    >
-      Premium Healthcare
-    </p>
-  </div>
-</Link>
-
-        <nav
-  className="hidden items-center gap-10 rounded-full border border-white/10 bg-white/5 px-5 py-2 backdrop-blur-md xl:gap-12 lg:flex"
-  aria-label="Primary"
->
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+      <div className="relative">
+        <div
+          className={cn(
+            "mx-auto flex max-w-content items-center justify-between px-6 transition-all duration-300 sm:px-10 lg:px-16",
+            scrolled ? "py-4" : "py-6"
+          )}
+        >
+          <Link href="/" className="group flex items-center gap-4">
+            <div
               className={cn(
-                "text-sm font-medium tracking-[0.08em] transition-all duration-300",
+                "flex h-12 w-12 items-center justify-center rounded-full transition-all duration-500 lg:h-14 lg:w-14",
                 scrolled
-                  ? "text-ink/70 hover:text-brick"
-                  : "text-white/95 hover:text-gold"
+                  ? "bg-gradient-to-br from-brick to-brick-dark text-white shadow-glass-lg"
+                  : "border border-white/30 bg-white/10 text-white backdrop-blur-md"
               )}
             >
-              {link.label}
+              <Flower2
+                size={22}
+                strokeWidth={1.8}
+                className="transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110"
+              />
+            </div>
+
+            <div className="leading-tight">
+              <h2
+                className={cn(
+                  "font-display text-lg font-semibold tracking-[0.12em] transition-all duration-300 lg:text-xl",
+                  scrolled ? "text-brick-dark" : "text-white"
+                )}
+              >
+                LOTUS
+              </h2>
+              <p
+                className={cn(
+                  "text-[10px] uppercase tracking-[0.35em] lg:text-[11px]",
+                  scrolled ? "text-gold" : "text-white/70"
+                )}
+              >
+                Premium Healthcare
+              </p>
+            </div>
+          </Link>
+
+          <nav
+            className="hidden items-center gap-10 lg:flex xl:gap-12"
+            aria-label="Primary"
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "group relative py-2 text-sm font-medium tracking-[0.06em] transition-colors duration-300",
+                  scrolled ? "text-ink/70 hover:text-brick" : "text-white/95 hover:text-gold"
+                )}
+              >
+                {link.label}
+                <span
+                  className={cn(
+                    "absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100",
+                    scrolled ? "bg-brick" : "bg-gold"
+                  )}
+                />
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden items-center gap-6 lg:flex">
+            <span
+              aria-hidden
+              className={cn("h-6 w-px", scrolled ? "bg-ink/15" : "bg-white/25")}
+            />
+            <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                setOpen(false);
+                setTimeout(() => {
+                  document.getElementById("fullName")?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center",
+                  });
+                  document.getElementById("fullName")?.focus();
+                }, 300);
+              }}
+              className="btn-primary"
+            >
+              Book Appointment
             </a>
-          ))}
-        </nav>
+          </div>
 
-        <a
-          href="#contact"
-          className={cn(
-            "hidden rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-300 lg:inline-flex",
-            scrolled
-              ? "bg-brick text-white hover:bg-brick-dark"
-              : "border border-white/60 bg-white/15 text-white backdrop-blur-sm hover:bg-white/20"
-          )}
-        >
-          Book Appointment
-        </a>
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className={cn(
+              "flex h-10 w-10 items-center justify-center rounded-full lg:hidden",
+              scrolled ? "text-brick-dark" : "text-white"
+            )}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
 
-        <button
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
+        <span
+          aria-hidden
           className={cn(
-            "flex h-10 w-10 items-center justify-center rounded-full lg:hidden",
-            scrolled ? "text-brick-dark" : "text-white"
+            "absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent transition-opacity duration-500",
+            scrolled ? "opacity-100" : "opacity-0"
           )}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        />
       </div>
 
       <AnimatePresence>
@@ -147,7 +169,7 @@ export default function Navbar() {
                 </a>
               ))}
               <a
-                href="#contact"
+                href="#appointment-form"
                 onClick={() => setOpen(false)}
                 className="btn-primary mt-3 justify-center"
               >

@@ -4,8 +4,8 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-  }
+  scroll-behavior: smooth;
+}
 
   body {
     @apply bg-ivory text-ink font-body antialiased;
@@ -53,8 +53,8 @@
   }
 
   .section-padding {
-    @apply px-6 sm:px-10 lg:px-16 py-24 lg:py-32;
-  }
+  @apply px-6 sm:px-10 lg:px-16 py-16 lg:py-24;
+}
 
   .eyebrow {
     @apply text-xs tracking-[0.25em] uppercase text-brick font-semibold;
@@ -106,9 +106,6 @@
 /* PREMIUM UTILITIES */
 /* ================================================= */
 
-html{
-scroll-padding-top:110px;
-}
 
 body{
 overflow-x:hidden;
@@ -232,4 +229,18 @@ height:140px;
 
 background:linear-gradient(to bottom,transparent,#FAF8F7);
 
+}
+#main-content > section + section {
+  position: relative;
+}
+
+#main-content > section + section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C8A97E, transparent);
 }

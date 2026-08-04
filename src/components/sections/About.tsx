@@ -29,7 +29,10 @@ const values = [
 
 export default function About() {
   return (
-    <section id="about" className="section-padding mx-auto max-w-content">
+    <section
+  id="about"
+  className="section-padding mx-auto max-w-content"
+>
       <div className="grid items-center gap-16 lg:grid-cols-2">
         <motion.div
           initial={{ opacity: 0, x: -32 }}

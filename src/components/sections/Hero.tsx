@@ -19,7 +19,7 @@ const item = {
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[80vh] items-center overflow-hidden bg-brick-dark">
+    <section className="relative flex min-h-[65vh] items-center overflow-hidden bg-brick-dark">
       <Image
         src="/images/hero-premium.jpeg"
         alt="Modern hospital corridor bathed in soft natural light"
@@ -64,7 +64,7 @@ style={{ textShadow: "0 10px 40px rgba(0,0,0,0.60)" }}
   variants={item}
   className="mt-10 flex flex-wrap items-center gap-4"
 >
-  <a href="#contact" className="btn-primary group">
+  <a href="#appointment-form" className="btn-primary group">
     Book Appointment
     <ArrowRight
       size={16}

@@ -69,10 +69,11 @@ export default function AppointmentForm() {
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
-      noValidate
-      className="rounded-[32px] border border-white/20 bg-white/70 p-8 shadow-[0_25px_70px_rgba(28,18,15,0.15)] backdrop-blur-xl sm:p-10"
-    >
+  id="appointment-form"
+  onSubmit={handleSubmit(onSubmit)}
+  noValidate
+  className="rounded-[32px] border border-white/20 bg-white/70 p-8 shadow-[0_25px_70px_rgba(28,18,15,0.15)] backdrop-blur-xl sm:p-10"
+>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className="mb-2 block text-sm font-semibold tracking-wide text-brick-dark">
